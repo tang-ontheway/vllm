@@ -569,7 +569,14 @@ class CompletionRequest(OpenAIBaseModel):
         # request data, so a non-numeric value (e.g. a JSON string) would
         # reach the comparisons below and raise TypeError -> HTTP 500. Reject
         # it here so the client gets a clean 400 instead.
-        for field_name in ("prompt_logprobs", "logprobs"):
+        for field_name in (
+            "prompt_logprobs",
+            "logprobs",
+            "max_tokens",
+            "min_tokens",
+            "n",
+            "seed",
+        ):
             validate_integer_input(data.get(field_name), field_name)
         if (prompt_logprobs := data.get("prompt_logprobs")) is not None:
             if data.get("stream") and (prompt_logprobs > 0 or prompt_logprobs == -1):
